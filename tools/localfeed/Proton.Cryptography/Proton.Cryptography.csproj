@@ -5,7 +5,7 @@
     <PackageId>Proton.Cryptography</PackageId>
     <Version>0.40.1</Version>
     <Authors>Proton AG</Authors>
-    <Description>Repackaged from the official Proton Drive Windows client 3.1.0 for local builds of the open source repository. Not an official Proton package.</Description>
+    <Description>Repackaged from the official Proton Drive Windows client 3.2.0 for local builds of the open source repository. Not an official Proton package.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
