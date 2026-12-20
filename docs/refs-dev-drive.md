@@ -1,8 +1,11 @@
 # ReFS and Dev Drive for classic sync (prototype)
 
 Status: prototype on branch `prototype/refs-classic-sync`, tested end to end with a test account in a
-Windows 11 VM (06.11.2026). The safe save difference found there is fixed (`bf26038`) and confirmed
+Windows 11 VM (06.11.2026). The safe save difference found there is fixed (`73b5f35`) and confirmed
 with the client: a safe save on the Dev Drive now creates a new version, as on NTFS.
+
+Rebased onto 3.2.0 on 20.12.2026. The solution builds and the prototype check passes on NTFS. The ReFS
+runs described below were done on 3.1.0 and have not been repeated.
 
 The client refuses folders on ReFS, which includes Windows Dev Drive, with "Unsupported drive type".
 This prototype accepts ReFS for classic sync folders (backed up folders under "My computer").
@@ -78,7 +81,7 @@ created, so a future ReFS version with a different scheme is refused instead of 
   IDs). It falls back to the re-enumeration. Deleting the whole backed-up folder was tested with the
   client, see the VM test below.
 - **Safe save lost the version history** on ReFS (old file to the trash, new file uploaded), while
-  NTFS keeps it as a new version. Fixed in `bf26038` and confirmed with the client, see the VM test
+  NTFS keeps it as a new version. Fixed in `73b5f35` and confirmed with the client, see the VM test
   below.
 - **Remembered IDs can be stale.** Deletions and old names are reported with the last ID seen for the
   path. A deletion is only attributed when that object is no longer at the path; the counter-check
@@ -152,7 +155,7 @@ failed with `ERROR_UNABLE_TO_REMOVE_REPLACED` (`0x80070497`):
 | Watcher, lookup without opening the parent | 2 of 2 |
 | Static handles or a tight open/close loop, no watcher | 0 of 80 |
 
-Only an open that coincides with the steps inside `ReplaceFile` triggers it. Fixed in `dbf2d82`: the
+Only an open that coincides with the steps inside `ReplaceFile` triggers it. Fixed in `742729b`: the
 lookup queries the parent directory for the single entry and never opens the object. Afterwards 5 of 5
 runs passed with all 22 checks.
 
@@ -174,7 +177,7 @@ steps, client stopped and restarted by the script), checked on the web client:
 trash. On ReFS the old file went to the trash and the new one was uploaded as a new file. No content is
 lost, but the history is. Cause: the basic notifications carry no ID for the removed intermediate file,
 so the fallback reports `Skipped`, and the re-enumeration sees "old ID gone, new ID at the path".
-**Fix (`bf26038`, `9fc2f30`):** the watcher remembers the last looked-up ID per path and reports
+**Fix (`73b5f35`, `e9b4def`):** the watcher remembers the last looked-up ID per path and reports
 deletions, old names and moves out of the tree with it, as the extended notifications do on NTFS. A
 deletion is only attributed when the remembered object is no longer at that path. Prototype check on
 `T:`, 3 runs each:
@@ -186,7 +189,7 @@ deletion is only attributed when the remembered object is no longer at that path
 | Without the "object still there" guard | 1, 0, 0 (existing file reported as deleted) | 0 |
 
 The replaced file of a safe save is now reported as removed with its ID, as on NTFS. Confirmed with
-the client built from `bf26038`: `T:\ProtonSicherung\Lauf3\v.txt` uploaded as version 1, then saved
+the client built from `73b5f35`: `T:\ProtonSicherung\Lauf3\v.txt` uploaded as version 1, then saved
 with `ReplaceFile`; the web client shows two versions of the same file (11:36, 11:40) and nothing in
 the trash.
 
