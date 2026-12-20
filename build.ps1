@@ -129,7 +129,13 @@ Write-Step "Publishing for $Runtime, this takes a while"
 
 $projectPath = Join-Path $PSScriptRoot 'src\Proton.Drive.App.Windows\Proton.Drive.App.Windows.csproj'
 
-& $dotnet publish $projectPath -c Release -r $Runtime --nologo
+# The sources carry the copyright as a template with a {Year} placeholder, which only debug builds
+# resolve at run time. Fill it in here, otherwise the About page shows the placeholder.
+$buildProperties = New-Object System.Xml.XmlDocument
+$buildProperties.Load((Join-Path $PSScriptRoot 'src\Directory.Build.props'))
+$copyright = $buildProperties.SelectSingleNode('/Project/PropertyGroup/Copyright').InnerText.Replace('{Year}', (Get-Date).Year)
+
+& $dotnet publish $projectPath -c Release -r $Runtime --nologo "-p:Copyright=$copyright"
 
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish failed with exit code $LASTEXITCODE"
