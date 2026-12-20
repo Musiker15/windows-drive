@@ -59,11 +59,25 @@ That is the whole procedure. The script finds the .NET 10 SDK, including a user 
 contained `artifacts\ProtonDrive.exe`. Prerequisites are the .NET 10 SDK and an installed official
 client of the same version, the script says so if either is missing.
 
-There is no download here, and there will not be one. Two of the assemblies the application needs
-are Proton's, they are published neither as source nor under a licence that would let anyone else
-pass them on, and they end up inside every build. On top of that a binary like this carries
-Proton's name and asks for Proton credentials while being signed by nobody. Building it yourself
-from sources you can read is the honest version of that, and it is one command.
+### Why there is no download
+
+The code in this repository is licensed under the GPL, so you may read, change, build and share it.
+A finished build is a different matter:
+
+* It contains `Proton.Cryptography`, `Proton.Sdk` and `Proton.Drive.Sdk` from the official client.
+  Proton now publishes the source of these libraries under the MIT licence, in
+  [sdk](https://github.com/ProtonDriveApps/sdk) and
+  [dotnet-crypto](https://github.com/ProtonDriveApps/dotnet-crypto). The commits the client's copies
+  were built from are not public, though, so a download could not come with the matching source
+  that the GPL asks for. Building the libraries from those repositories may solve this, but nobody
+  has tried it here yet.
+* It carries Proton's name and logo. The GPL does not cover trademarks, and
+  [Proton's terms](https://proton.me/legal/terms) require written permission to use them.
+* It asks for your Proton credentials and is not signed, so you could not tell it apart from a
+  manipulated copy.
+
+Releases of this fork therefore contain source code only. This is how I read the licences, not legal
+advice.
 
 ### Contributions to this fork
 
