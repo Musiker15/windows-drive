@@ -524,6 +524,9 @@ disable storage optimization at any time.</value>
   <data name="Main_About_Label_CurrentVersion" xml:space="preserve">
     <value>Current version</value>
   </data>
+  <data name="Main_About_Label_Fork" xml:space="preserve">
+    <value>Unofficial fork by Musiker15</value>
+  </data>
   <data name="Main_About_Label_ReleaseDate" xml:space="preserve">
     <value>Release date</value>
   </data>

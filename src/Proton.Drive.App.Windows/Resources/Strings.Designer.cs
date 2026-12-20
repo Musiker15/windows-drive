@@ -1106,6 +1106,15 @@ namespace Proton.Drive.App.Windows.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unofficial fork by Musiker15.
+        /// </summary>
+        internal static string Main_About_Label_Fork {
+            get {
+                return ResourceManager.GetString("Main_About_Label_Fork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Release date.
         /// </summary>
         internal static string Main_About_Label_ReleaseDate {

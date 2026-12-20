@@ -503,6 +503,9 @@ Schalte ihre Synchronisierung aus und wieder ein, um sie wiederherzustellen und 
   <data name="Main_About_Label_CurrentVersion">
     <value>Aktuelle Version</value>
   </data>
+  <data name="Main_About_Label_Fork">
+    <value>Inoffizieller Fork von Musiker15</value>
+  </data>
   <data name="Main_About_Label_ReleaseDate">
     <value>Veröffentlichungsdatum</value>
   </data>

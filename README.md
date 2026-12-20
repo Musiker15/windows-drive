@@ -28,6 +28,10 @@ change.
 
 Proposed upstream in [PR #2](https://github.com/ProtonDriveApps/windows-drive/pull/2).
 
+### A label on the About page
+
+Next to the version number, the About page says that this is an unofficial fork.
+
 ### A source drop that builds
 
 The published sources do not restore as they stand. `Proton.Cryptography` and `Proton.Drive.Sdk`
