@@ -34,6 +34,7 @@ it would begin to upload what your rules keep out. Install it without that start
 
 The installer can also add the client to the programs that start with Windows. Turn that entry off
 in the Task Manager under Startup apps.
+
 ## Gap 1: two NuGet packages with no feed
 
 `Proton.Cryptography` and `Proton.Drive.Sdk` are referenced by `Proton.Drive.Sdk.Sync.Client`,
