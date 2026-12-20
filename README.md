@@ -32,6 +32,12 @@ Proposed upstream in [PR #2](https://github.com/ProtonDriveApps/windows-drive/pu
 
 Next to the version number, the About page says that this is an unofficial fork.
 
+### No automatic updates
+
+The app checks the release feed of the official client, and installing from there would replace the
+fork. It only tells you on the About page that Proton has released a new version, without
+downloading or installing it.
+
 ### A source drop that builds
 
 The published sources do not restore as they stand. `Proton.Cryptography` and `Proton.Drive.Sdk`

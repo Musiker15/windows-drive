@@ -45,8 +45,7 @@ public static class Module
                                     new NotifyingAppUpdate(
                                         new AppUpdate(
                                             provider.GetRequiredService<AppUpdateConfig>().RolloutEligibilityThreshold,
-                                            provider.GetRequiredService<AppUpdater>()),
-                                        provider.GetRequiredService<ILogger<NotifyingAppUpdate>>()))));
+                                            provider.GetRequiredService<AppUpdater>())))));
                 });
     }
 }

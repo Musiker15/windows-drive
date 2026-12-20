@@ -237,15 +237,6 @@
                             Height="16"
                             VerticalAlignment="Center"
                             Margin="15,0,0,0" />
-
-                        <Button
-                            AutomationProperties.AutomationId="UpdateNowButton"
-                            AutomationProperties.HelpText="{loc:Resource Main_About_Button_UpdateNow_HelpText}"
-                            Content="{loc:Resource Main_About_Button_UpdateNow}"
-                            Command="{Binding UpdateCommand}"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            VerticalAlignment="Center"
-                            Margin="20,0,0,0" />
                     </StackPanel>
 
                     <StackPanel

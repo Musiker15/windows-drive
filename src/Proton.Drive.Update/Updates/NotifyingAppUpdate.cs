@@ -1,16 +1,17 @@
-using Microsoft.Extensions.Logging;
 using Proton.Drive.Shared.Threading;
 
 namespace Proton.Drive.Update.Updates;
 
 /// <summary>
-/// Performs series of asynchronous update checking, downloading and verifying operations
-/// and notifies about the state change.
+/// Checks for a new release and notifies about the state change.
 /// </summary>
+/// <remarks>
+/// The release feed belongs to the official client. This fork only reports a new release, it neither downloads
+/// nor installs it, because that would replace the fork with the official client.
+/// </remarks>
 internal class NotifyingAppUpdate : INotifyingAppUpdate
 {
     private readonly CoalescingAction _checkForUpdate;
-    private readonly ILogger<NotifyingAppUpdate> _logger;
 
     private IAppUpdate _update;
     private AppUpdateStatus _status;
@@ -19,10 +20,9 @@ internal class NotifyingAppUpdate : INotifyingAppUpdate
     private volatile bool _requestedEarlyAccess;
     private volatile bool _requestedManual;
 
-    public NotifyingAppUpdate(IAppUpdate update, ILogger<NotifyingAppUpdate> logger)
+    public NotifyingAppUpdate(IAppUpdate update)
     {
         _update = update;
-        _logger = logger;
 
         _checkForUpdate = new CoalescingAction(SafeCheckForUpdate);
     }
@@ -55,40 +55,9 @@ internal class NotifyingAppUpdate : INotifyingAppUpdate
         OnStateChanged(AppUpdateStatus.Updating);
     }
 
-    public async Task<bool> TryInstallDownloadedUpdateAsync()
+    public Task<bool> TryInstallDownloadedUpdateAsync()
     {
-        try
-        {
-            _update = _update.GetCachedLatest(earlyAccess: true);
-            if (!_update.IsAvailable)
-            {
-                return false;
-            }
-
-            if (string.IsNullOrEmpty(_update.FilePath) || !File.Exists(_update.FilePath))
-            {
-                _update = _update.GetCachedLatest(earlyAccess: false);
-                if (!_update.IsAvailable || string.IsNullOrEmpty(_update.FilePath) || !File.Exists(_update.FilePath))
-                {
-                    return false;
-                }
-            }
-
-            _update = await _update.ValidateAsync().ConfigureAwait(false);
-            if (!_update.IsReady)
-            {
-                return false;
-            }
-
-            _update.StartUpdating(true);
-
-            return true;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Failed to try installing a downloaded update");
-            return false;
-        }
+        return Task.FromResult(false);
     }
 
     private async Task SafeCheckForUpdate(CancellationToken cancellationToken)
@@ -115,29 +84,7 @@ internal class NotifyingAppUpdate : INotifyingAppUpdate
 
         HandleSuccess(await _update.GetLatestAsync(_earlyAccess, _manual).ConfigureAwait(false), cancellationToken);
 
-        if (_update.IsAvailable)
-        {
-            HandleSuccess(await _update.ValidateAsync().ConfigureAwait(false), cancellationToken);
-
-            if (!_update.IsReady)
-            {
-                _status = AppUpdateStatus.Downloading;
-                OnStateChanged();
-
-                HandleSuccess(await _update.DownloadAsync().ConfigureAwait(false), cancellationToken);
-                HandleSuccess(await _update.ValidateAsync().ConfigureAwait(false), cancellationToken);
-
-                if (!_update.IsReady)
-                {
-                    _status = AppUpdateStatus.DownloadFailed;
-                    OnStateChanged();
-
-                    return;
-                }
-            }
-        }
-
-        _status = _update.IsReady ? AppUpdateStatus.Ready : AppUpdateStatus.UpToDate;
+        _status = _update.IsAvailable ? AppUpdateStatus.Ready : AppUpdateStatus.UpToDate;
         OnStateChanged();
     }
 

@@ -54,6 +54,8 @@
   </Folder>
   <Folder Name="/Tests/">
     <File Path="sync/cs/tests/.editorconfig" />
+    <File Path="tests/.editorconfig" />
     <Project Path="sync/cs/tests/Proton.Drive.Sdk.Sync.Shared.Tests/Proton.Drive.Sdk.Sync.Shared.Tests.csproj" />
+    <Project Path="tests/Proton.Drive.Update.Tests/Proton.Drive.Update.Tests.csproj" />
   </Folder>
 </Solution>
